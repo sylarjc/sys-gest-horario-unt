@@ -1,0 +1,197 @@
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 100%);
+  color: #e0e1dd;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+  box-sizing: border-box;
+}
+
+/* --- Para el estado colapsado en escritorio  --- */
+.sidebar.collapsed {
+  width: 80px; /* Ancho colapsado */
+}
+
+.sidebar.collapsed .sidebar-title-container,
+.sidebar.collapsed .nav-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.1s ease, width 0.2s ease;
+}
+
+.sidebar.collapsed .sidebar-header {
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.sidebar.collapsed .sidebar-logo {
+  margin-right: 0;
+}
+
+.sidebar.collapsed .sidebar-nav {
+  padding: 0 10px;
+}
+
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  padding: 12px;
+}
+
+.sidebar.collapsed .nav-icon {
+  margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link.active::before {
+  left: 0;
+}
+
+/* --- Estilos Generales (Header, Nav y Footer) --- */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+  transition: padding 0.3s ease-in-out, justify-content 0.3s ease;
+}
+
+.sidebar-logo {
+  width: 60px;
+  height: 40px;
+  margin-right: 15px;
+  flex-shrink: 0;
+  transition: margin-right 0.3s ease;
+}
+
+.sidebar-title-container h2,
+.sidebar-title-container h3 {
+  margin: 0;
+  white-space: nowrap;
+}
+.sidebar-title-container h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.sidebar-title-container h3 {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #a9b4c2;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  padding: 0 15px;
+  transition: padding 0.3s ease-in-out;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #c5c6c7;
+  font-weight: 500;
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background-color: #0056b3;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 86, 179, 0.3);
+}
+
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 70%;
+  width: 4px;
+  background-color: #3498db;
+  border-radius: 0 4px 4px 0;
+  transition: left 0.3s ease-in-out;
+}
+
+.nav-icon {
+  font-size: 1.3rem;
+  margin-right: 15px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  transition: margin-right 0.3s ease;
+}
+
+.nav-label {
+  font-size: 1rem;
+}
+
+.sidebar-footer {
+  padding: 10px 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition: padding 0.3s ease-in-out;
+}
+.sidebar.collapsed .sidebar-footer {
+  padding: 10px;
+}
+
+.logout-link,
+.collapse-btn {
+  width: 100%;
+}
+.collapse-btn {
+  background: none;
+  border: none;
+  margin-top: 10px;
+}
+.logout-link {
+  color: #a9b4c2;
+}
+.collapse-btn:hover,
+.logout-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 768px) {
+  .sidebar {
+    /* Por defecto se oculta, aquí le puse el boton de hamburguesa en móviles */
+    transform: translateX(-100%);
+  }
+
+  /* Cuando tiene la clase 'mobile-open', se desliza a la vista */
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar.collapsed {
+    width: 260px;
+  }
+
+  /* Ocultamos el botón de "Contraer" en móvil, ya que no tiene sentido */
+  .collapse-btn {
+    display: none;
+  }
+}

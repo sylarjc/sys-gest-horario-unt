@@ -1,0 +1,23 @@
+.mobile-nav-toggle {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100; /* Debe estar por encima del sidebar y el contenido, se puso un z-index exagerado :v */
+    background-color: #ffffff;
+    border: 1px solid #e0e1dd;
+    border-radius: 8px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.8rem;
+    color: #1b263b;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+  
+  /* Solo se muestra en pantallas pequeñas */
+  @media (max-width: 768px) {
+    .mobile-nav-toggle {
+      display: block;
+    }
+  }

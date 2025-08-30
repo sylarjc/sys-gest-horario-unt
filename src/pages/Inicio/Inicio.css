@@ -1,0 +1,72 @@
+/* --- Estilos para los títulos y párrafos --- */
+.inicio-h1 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  color: #1b263b; /* Color oscuro para que sea legible en fondo claro */
+}
+
+.inicio-p {
+  color: #6c757d; /* Para el texto secundario */
+}
+
+.inicio-mb-4 {
+  margin-bottom: 2rem;
+}
+
+/* --- Estilos para las Tarjetas --- */
+.inicio-card {
+  border: none;
+  border-radius: 12px;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.inicio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.inicio-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column; /* Organiza el contenido en columna */
+}
+
+.inicio-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0d1b2a;
+  margin-bottom: 0.75rem;
+}
+
+.inicio-card-text {
+  font-size: 0.95rem;
+  color: #495057;
+  flex-grow: 1; /* Empuja el botón hacia el fondo de la tarjeta */
+}
+
+/* --- Botón del Dashboard --- */
+.inicio-btn-dashboard {
+  width: 100%;
+  font-weight: 600;
+  padding: 10px 12px;
+  background-color: #0056b3;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  transition: all 0.3s ease; /* Transición suave para hover y active */
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.inicio-btn-dashboard:hover {
+  background-color: #003d82;
+  box-shadow: 0 4px 12px rgba(0, 86, 179, 0.3);
+  transform: scale(1.02);
+}
+
+.inicio-btn-dashboard:active {
+  transform: scale(0.98);
+}

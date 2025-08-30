@@ -1,0 +1,189 @@
+.login-page-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+
+  /* Contenedor para el pseudo-elemento del fondo */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 
+    Para el fondo desenfocado, usamos un pseudo-elemento ::before 
+  */
+.login-page-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("/img_login.jpg");
+  background-size: cover;
+  background-position: center;
+
+  /* Needs more BLUUUUUUUUR */
+  filter: blur(5px);
+
+  /* Un tinte oscuro para la imagen de fondo difuminada  */
+  background-color: rgba(0, 0, 0, 0.4);
+  background-blend-mode: overlay;
+
+  /* Para el orden de apilamiento, con esto ya va a salir detrás la imagen */
+  z-index: -1;
+
+  transform: scale(1.05);
+}
+
+/* --- Contenedor de Login con Efecto "Frosted Glass" --- */
+.login-container {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+
+  /* 
+    Fondo semi-transparente que permite ver el fondo desenfocado
+    Se aprecia en la parte clara donde van las demas cosas del formulario
+  */
+  background-color: rgba(255, 255, 255, 0.85);
+
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+/* --- Panel Izquierdo --- */
+.login-branding-panel {
+  background: rgba(0, 61, 130, 0.9);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Dimensiones del logo de la UNT */
+.login-branding-panel .logo {
+  width: 160px;
+  height: 120px;
+  margin-bottom: 1.5rem;
+}
+
+/* Para el texto h1 (el grande) debajo del logo */
+.login-branding-panel h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Para el name de la UNT */
+.login-branding-panel p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* --- Panel Derecho --- */
+.login-form-panel {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* La misma lógica que con los anteriores solo que para el panel derecho */
+.login-form-panel h2 {
+  font-weight: 700;
+  color: #1a2533;
+  margin-bottom: 0.5rem;
+}
+
+.login-form-panel .subtitle {
+  color: #5a6470;
+  margin-bottom: 2rem;
+}
+
+/* --- Estilos para los campos --- */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.form-control-custom {
+  height: 50px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 0 15px;
+  font-size: 1rem;
+  background-color: rgba(255, 255, 255, 0.5); /* Ligeramente transparente */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control-custom:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 0 0.25rem rgba(0, 86, 179, 0.25);
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Botón de Iniciar Sesión --- */
+.btn-login {
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* El hover es cuando pasas el mouse por encima del boton */
+.btn-login:hover {
+  background-color: #003d82;
+  transform: translateY(-2px);
+}
+
+.forgot-password-link {
+  font-size: 0.9rem;
+  color: #0056b3;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #003d82;
+  text-decoration: underline;
+}
+
+/* --- Responsividad --- */
+/* 
+    En móviles solo se presenta el formulario, el panel izquierdo se oculta
+*/
+@media (max-width: 991px) {
+  .login-container {
+    flex-direction: column;
+    max-width: 500px;
+    background-color: rgba(255, 255, 255, 0.95); /* Más opaco en móviles */
+    backdrop-filter: blur(5px);
+  }
+
+  .login-branding-panel,
+  .login-form-panel {
+    width: 100%;
+    padding: 30px; /* Como se ve en toda la pantalla del movil, se ajusta el padding */
+  }
+}

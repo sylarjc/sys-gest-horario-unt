@@ -1,0 +1,143 @@
+.perfil-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+/* --- Tarjeta de Perfil Principal --- */
+.profile-card {
+  width: 100%;
+  max-width: 700px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* --- Encabezado de la Tarjeta --- */
+.profile-header {
+  padding-top: 40px;
+  padding-bottom: 60px;
+  background: linear-gradient(45deg, #1b263b, #4a4e69);
+  position: relative;
+}
+
+.profile-picture {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 5px solid #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  position: absolute;
+  bottom: -75px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s ease; /* Transición para suavizar el cambio */
+}
+
+/* --- Cuerpo de la Tarjeta (Nombre, Rol, Info) --- */
+.profile-body {
+  padding: 90px 30px 30px 30px;
+  transition: padding 0.3s ease;
+}
+
+.profile-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1b263b;
+  margin: 0;
+  transition: font-size 0.3s ease;
+}
+
+.profile-role {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+/* --- Información Personal --- */
+.profile-info {
+  border-top: 1px solid #e9ecef;
+  padding-top: 1.5rem;
+  text-align: left;
+}
+
+.profile-info h5 {
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 1rem;
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  color: #495057;
+  margin-bottom: 1rem;
+  transition: font-size 0.3s ease;
+}
+
+.info-list .info-icon {
+  font-size: 1.2rem;
+  color: #0056b3;
+  margin-right: 15px;
+  min-width: 20px;
+}
+
+/* --- Botón de Editar Perfil --- */
+.btn-edit-profile {
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-edit-profile:hover {
+  background-color: #003d82;
+  transform: translateY(-2px);
+}
+
+/*
+   =========================================
+           ESTILOS RESPONSIVOS
+   =========================================
+  */
+@media (max-width: 768px) {
+  .perfil-container {
+    padding: 1rem;
+  }
+
+  .profile-picture {
+    width: 120px;
+    height: 120px;
+    bottom: -60px;
+  }
+
+  .profile-body {
+    padding: 75px 20px 20px 20px;
+  }
+
+  .profile-name {
+    font-size: 1.6rem;
+  }
+
+  .info-list li {
+    font-size: 0.9rem;
+  }
+}

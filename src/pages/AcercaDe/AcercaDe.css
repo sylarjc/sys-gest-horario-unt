@@ -1,0 +1,87 @@
+.acerca-de-page {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  transition: padding 0.3s ease;
+}
+
+.page-title {
+  font-weight: 700;
+  color: #1b263b;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  transition: font-size 0.3s ease;
+}
+
+.page-intro {
+  font-size: 1.1rem;
+  color: #6c757d;
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+  line-height: 1.6;
+}
+
+/* --- Contenedor de Tarjetas --- */
+.team-grid {
+  /* Contenedor como Flexbox */
+  display: flex;
+  justify-content: center;
+  /* Para que las tarjetas pasen a la siguiente línea si no caben */
+  flex-wrap: wrap;
+  gap: 2rem; /* Espacio entre tarjetas */
+}
+
+/* --- Estilo de la Tarjeta de Miembro --- */
+.team-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 2rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 280px; /* Ancho fijo para cada tarjeta */
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.team-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1.5rem auto;
+  border: 4px solid #f0f2f5;
+}
+
+.team-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1b263b;
+  margin: 0;
+}
+
+.team-role {
+  font-size: 1rem;
+  color: #0056b3;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 768px) {
+  .acerca-de-page {
+    padding: 1rem;
+  }
+  .page-title {
+    font-size: 2rem;
+  }
+  .page-intro {
+    font-size: 1rem;
+  }
+  .team-grid {
+    gap: 1.5rem;
+  }
+}

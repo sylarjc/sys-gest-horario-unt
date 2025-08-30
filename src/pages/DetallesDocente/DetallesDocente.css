@@ -1,0 +1,211 @@
+.docente-detalle-page {
+  padding: 2rem;
+  transition: padding 0.3s ease;
+}
+
+/* --- Encabezado del Perfil (Imagen + Info) --- */
+.profile-header-details {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  transition: grid-template-columns 0.3s ease, gap 0.3s ease;
+}
+
+.profile-image-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.profile-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: padding 0.3s ease;
+}
+
+.profile-info-card h3 {
+  font-weight: 700;
+  color: #1b263b;
+  margin-bottom: 1.5rem;
+  transition: font-size 0.3s ease;
+}
+
+.info-list-details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list-details li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: #495057;
+}
+
+.info-list-details .info-icon {
+  font-size: 1.2rem;
+  color: #0056b3;
+  margin-right: 15px;
+  min-width: 20px;
+}
+
+/* --- Estilos para las Pestañas --- */
+.nav-pills .nav-link {
+  border-radius: 8px;
+  font-weight: 600;
+  color: #495057;
+  transition: all 0.2s ease;
+  padding: 0.75rem 1rem; /* Significa que irá a 3/4 de rem arriba y abajo, y 1 rem a los lados */
+}
+
+.nav-pills .nav-link.active {
+  background-color: #0056b3;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 86, 179, 0.3);
+}
+
+.tab-content {
+  margin-top: 1.5rem;
+}
+
+.tab-pane-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: padding 0.3s ease;
+}
+
+/* --- Estilos para la Tabla de Disponibilidad --- */
+.availability-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.availability-table th,
+.availability-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e9ecef;
+  transition: padding 0.3s ease, font-size 0.3s ease;
+}
+
+.availability-table th {
+  color: #6c757d;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.availability-table td strong {
+  color: #343a40;
+}
+
+/* ---- Estilos de Checkboxes ---- */
+.custom-checkbox {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+.custom-checkbox input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+.custom-checkbox:hover .checkmark {
+  background-color: #ced4da;
+}
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: #0056b3;
+}
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* --- Botón para Guardar --- */
+.btn-save-shifts {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn-save-shifts:hover {
+  background-color: #218838;
+}
+
+/*
+ =========================================
+         ESTILOS RESPONSIVOS
+ =========================================
+*/
+@media (max-width: 768px) {
+  .docente-detalle-page {
+    padding: 1rem;
+  }
+
+  .profile-header-details {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .profile-info-card,
+  .tab-pane-card {
+    padding: 1.5rem;
+  }
+
+  .profile-info-card h3 {
+    font-size: 1.8rem;
+  }
+
+  .nav-pills .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .availability-table th,
+  .availability-table td {
+    padding: 0.75rem 0.25rem;
+  }
+
+  .availability-table th {
+    font-size: 0.8rem;
+  }
+}
